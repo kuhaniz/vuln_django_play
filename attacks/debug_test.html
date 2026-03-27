@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Mode Test</title>
+</head>
+<body>
+    <h1>Debug Mode Vulnerability Test</h1>
+    
+    <h2>Test 1: Trigger SQL Error</h2>
+    <form action="http://localhost:8020/polls/sql/" method="GET">
+        <input type="text" name="sql" value="SELECT * FROM nonexistent_table" style="width:400px">
+        <button type="submit">Trigger SQL Error</button>
+    </form>
+    
+    <h2>Test 2: Search XSS + Error</h2>
+    <form action="http://localhost:8020/polls/search/" method="POST">
+        <input type="text" name="search_string" value="<script>throw new Error('Debug Test')</script>" style="width:400px">
+        <button type="submit">Trigger Search Error</button>
+    </form>
+    
+    <h2>Test 3: Invalid Vote</h2>
+    <form action="http://localhost:8020/polls/999/vote/" method="POST">
+        <input type="hidden" name="choice" value="invalid">
+        <button type="submit">Trigger Vote Error</button>
+    </form>
+</body>
+</html>

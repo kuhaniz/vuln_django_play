@@ -1,0 +1,14 @@
+[bandit]
+# Bandit configuration for vuln_django_play project
+
+# Exclude paths that don't need security analysis
+exclude_dirs = ['migrations', 'static', 'templates', 'venv', '__pycache__']
+
+# Skip certain test IDs (uncomment if you want to skip specific tests)
+# skip = B101,B601
+
+# Tests to include (leave empty to run all tests)
+tests = 
+
+# Format output
+format = txt

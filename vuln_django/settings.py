@@ -22,7 +22,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = os.environ.get("SECRET_KEY", 'mnu_5q!2b^cesn9w+gfulw2d4ogj5o^s#54anr3+w!k_xkhcti')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = bool(os.environ.get("DEBUG", False))
+# VULNERABLE: This triggers the DEBUG vulnerability - bool("False") = True
+DEBUG = bool(os.environ.get("DEBUG", "False"))
 
 # 'DJANGO_ALLOWED_HOSTS' should be a single string of hosts with a space between each.
 # For example: 'DJANGO_ALLOWED_HOSTS=localhost 127.0.0.1 [::1]'

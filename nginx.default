@@ -1,17 +1,26 @@
-# nginx.default
+# nginx.default - Modified to pass through Django debug pages
 # Used by the `dev` stage image from the Dockerfile in this repo
 
 server {
   listen 8020 deferred;
   server_name _;
 
+  # Disable nginx error interception to allow Django debug pages
+  proxy_intercept_errors off;
+  
   location / {
     proxy_pass http://127.0.0.1:8010;
     proxy_set_header Host $host;
     proxy_redirect off;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    
+    # Additional directives to ensure error passthrough
+    proxy_pass_request_headers on;
+    proxy_pass_request_body on;
+    proxy_buffering off;
   }
+  
   location /static {
     root /opt/app/vuln_django;
   }
